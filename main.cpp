@@ -1,13 +1,13 @@
-#include "player.cpp"
+#include "player.h"
 #include <iostream>
 #include <string>
 using namespace std;
 
 int main(){
     string name;
-    cout << "Welcome to Escape the Tunnels!" << "\nWhat is your name? ";
+    cout << "\n******************************\nWelcome to Escape the Tunnels!\n******************************"
+        "\n\nWhat is your name? ";
     cin >> name;
     Player player(name);
-    cout << player.armor << endl;
     return 0;
 }
