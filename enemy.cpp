@@ -4,12 +4,8 @@ using namespace std;
 
 class Enemy : public Character{
     public:
-        void describe() const override{
-            cout << description << endl;
-        }
-        void speak() const{
-            cout << lines[1];
-        }
+        void describe() const override;
+        void speak() const;
 
     private:
         string description;
