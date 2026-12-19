@@ -29,17 +29,19 @@ int main(){
     Room cb("Cabot Gym", cb_adjacents, "Rhett", "Bite", 7, 1, 140, "Your least favorite mascot", rhett_lines);
 
     string penny_lines[5] = {
-        "I'll get back to you in 4-6 business weeks",
+        "We'll get back to you in 4-6 business weeks",
         "I left some money over in Forsyth. If you can find it, it's yours!",
-        "I'll get back to you in 4-6 business weeks",
-        "I'll get back to you in 4-6 business weeks",
-        "I'll get back to you in 4-6 business weeks"
+        "We'll get back to you in 4-6 business weeks",
+        "We'll get back to you in 4-6 business weeks",
+        "We'll get back to you in 4-6 business weeks"
     };
     int ri_adjacents[4] = {0, -1, -1, -1};
     Room ri("Richards Hall", ri_adjacents, "Penny", "Charge Student Account", 8, 1, 140,
             "Student Financial Services Representative", penny_lines);
+    
+    Room* all_rooms[3] = {&ha, &cb, &ri};
 
-    /*
+
     // Instantiate player
     string name;
     cout << "\n******************************\nWelcome to Escape the Tunnels!\n******************************"
@@ -47,8 +49,11 @@ int main(){
     cin >> name;
     Player player(name);
 
-    battle(player, ha.enemy);
     
+    // Begin gameplay by entering Hayden Hall
+    ha.enter(player);
+
+    /*
     // Backstory
     cout << "As your eyes adjust to the light, you slowly realize where"
     " you are: Hayden Hall 009C, deep in the Northeastern Tunnels. You can't remember how you"

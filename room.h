@@ -13,7 +13,6 @@ class Room{
         //Item item;
         Enemy enemy;
         bool item_collected;
-        bool enemy_defeated;
         int adjacent_room_indices[4];
 };
 

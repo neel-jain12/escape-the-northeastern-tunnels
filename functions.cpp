@@ -25,6 +25,7 @@ void battle(Player& player, Enemy& enemy){
         enemy.current_health -= damage;
         if(enemy.current_health <= 0){
             cout << "You win!" << endl;
+            enemy.is_defeated = true;
             break;
         }
         cout << player.name << "'s health: " << player.current_health << "/" << player.base_health << "\n" <<
@@ -45,6 +46,10 @@ void battle(Player& player, Enemy& enemy){
         // Menu
         prompt_player("Enter 1 to fight again or 2 to view inventory: ", 2); // Implement inventory later
     }
+
+    // Reset health
+    player.current_health = player.base_health;
+    enemy.current_health = enemy.base_health;
 }
 
 int prompt_player(string prompt, int num_options){
