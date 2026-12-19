@@ -13,6 +13,7 @@ class Player : public Character{
     private:
         //Item inventory[4];
         string armor;
+        int num_keys;
 };
 
 #endif

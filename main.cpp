@@ -1,11 +1,45 @@
 #include "player.h"
 #include "enemy.h"
+#include "room.h"
 #include "functions.h"
 #include <iostream>
 #include <string>
 using namespace std;
 
 int main(){
+    // Instantiate map of Rooms
+    string paws_lines[5] = {
+        "Woof!",
+        "I'm Paws, here to guide you through battling enemies",
+        "As you progress, you'll get better armor and weapons",
+        "Watch out for my evil brother, Rhett. Who even likes Terriers anyway?",
+        "If you can't defeat an enemy, try going elsewhere to collect better items before coming back"
+    };
+    int ha_adjacents[4] = {1, 2, -1, -1};
+    Room ha("Hayden Hall", ha_adjacents, "Paws", "Bark", 5, 3, 50, "Your favorite mascot :)", paws_lines);
+
+    string rhett_lines[5] = {
+        "Bark!",
+        "My favorite color? Probably Scarlet.",
+        "Have you met my brother, Paws? Can't stand that guy.",
+        "Bark!",
+        "Bark!"
+    };
+    int cb_adjacents[4] = {0, -1, -1, -1};
+    Room cb("Cabot Gym", cb_adjacents, "Rhett", "Bite", 7, 1, 140, "Your least favorite mascot", rhett_lines);
+
+    string penny_lines[5] = {
+        "I'll get back to you in 4-6 business weeks",
+        "I left some money over in Forsyth. If you can find it, it's yours!",
+        "I'll get back to you in 4-6 business weeks",
+        "I'll get back to you in 4-6 business weeks",
+        "I'll get back to you in 4-6 business weeks"
+    };
+    int ri_adjacents[4] = {0, -1, -1, -1};
+    Room ri("Richards Hall", ri_adjacents, "Penny", "Charge Student Account", 8, 1, 140,
+            "Student Financial Services Representative", penny_lines);
+
+    /*
     // Instantiate player
     string name;
     cout << "\n******************************\nWelcome to Escape the Tunnels!\n******************************"
@@ -13,6 +47,8 @@ int main(){
     cin >> name;
     Player player(name);
 
+    battle(player, ha.enemy);
+    
     // Backstory
     cout << "As your eyes adjust to the light, you slowly realize where"
     " you are: Hayden Hall 009C, deep in the Northeastern Tunnels. You can't remember how you"
@@ -33,6 +69,7 @@ int main(){
     Enemy paws("Paws", "Bark", 5, 3, 50, "Your favorite mascot :)", paws_lines);
 
     battle(player, paws);
+    */
 
     return 0;
 }
