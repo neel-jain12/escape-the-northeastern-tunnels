@@ -26,6 +26,7 @@ void battle(Player& player, Enemy& enemy){
         if(enemy.current_health <= 0){
             cout << "You win!" << endl;
             enemy.is_defeated = true;
+            player.num_keys++;
             break;
         }
         cout << player.name << "'s health: " << player.current_health << "/" << player.base_health << "\n" <<

@@ -11,12 +11,12 @@ int main(){
     string paws_lines[5] = {
         "Woof!",
         "I'm Paws, here to guide you through battling enemies",
-        "As you progress, you'll get better armor and weapons",
+        "As you explore, you'll find better armor and weapons",
         "Watch out for my evil brother, Rhett. Who even likes Terriers anyway?",
         "If you can't defeat an enemy, try going elsewhere to collect better items before coming back"
     };
-    int ha_adjacents[4] = {1, 2, -1, -1};
-    Room ha("Hayden Hall", ha_adjacents, "Paws", "Bark", 5, 3, 50, "Your favorite mascot :)", paws_lines);
+    int ha_adjacents[4] = {1, 2};
+    Room ha("Hayden Hall", ha_adjacents, 2, "Paws", "Bark", 5, 3, 50, "Your favorite mascot :)", paws_lines);
 
     string rhett_lines[5] = {
         "Bark!",
@@ -25,8 +25,8 @@ int main(){
         "Bark!",
         "Bark!"
     };
-    int cb_adjacents[4] = {0, -1, -1, -1};
-    Room cb("Cabot Gym", cb_adjacents, "Rhett", "Bite", 7, 1, 140, "Your least favorite mascot", rhett_lines);
+    int cb_adjacents[4] = {0};
+    Room cb("Cabot Gym", cb_adjacents, 1, "Rhett", "Bite", 7, 1, 140, "Your least favorite mascot", rhett_lines);
 
     string penny_lines[5] = {
         "We'll get back to you in 4-6 business weeks",
@@ -35,11 +35,13 @@ int main(){
         "We'll get back to you in 4-6 business weeks",
         "We'll get back to you in 4-6 business weeks"
     };
-    int ri_adjacents[4] = {0, -1, -1, -1};
-    Room ri("Richards Hall", ri_adjacents, "Penny", "Charge Student Account", 8, 1, 140,
+    int ri_adjacents[4] = {0};
+    Room ri("Richards Hall", ri_adjacents, 1, "Penny", "Charge Student Account", 8, 1, 140,
             "Student Financial Services Representative", penny_lines);
     
-    Room* all_rooms[3] = {&ha, &cb, &ri};
+    // This copies all the above rooms into one list. From now on, Rooms should only ever be accessed
+    // through this list (since the original Rooms are separate objects)
+    Room rooms[3] = {ha, cb, ri};
 
 
     // Instantiate player
@@ -51,7 +53,28 @@ int main(){
 
     
     // Begin gameplay by entering Hayden Hall
-    ha.enter(player);
+    int current_room = 0;
+    
+    while(true){
+        rooms[current_room].enter(player);
+
+        // If this enemy is defeated, the player can move to any adjacent room
+        if(rooms[current_room].get_enemy_defeated()){
+            cout << "You may enter the following rooms: " << endl;
+            int adjacent;
+            for(int i=1; i<=rooms[current_room].get_num_adjacent_rooms(); i++){
+                adjacent = rooms[current_room].get_adjacent_room_number(i-1);
+                cout << i << ". " << rooms[adjacent].get_name() << endl;
+            }
+
+            int next_room_index = prompt_player("Enter the number of the room you would like to go to: ", rooms[current_room].get_num_adjacent_rooms());
+            current_room = rooms[current_room].get_adjacent_room_number(next_room_index - 1);
+        }
+
+        // If the player did not defeat this enemy, they may try again or go to a previous room (but not a deeper room)
+        // Implement here!
+    }
+
 
     /*
     // Backstory

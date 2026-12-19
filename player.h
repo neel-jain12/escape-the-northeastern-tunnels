@@ -4,6 +4,7 @@
 #include "character.h"
 
 class Player : public Character{
+    friend void battle(Player& player, Enemy& enemy);
     public:
         Player(string name);
         //void add_item(Item item);
