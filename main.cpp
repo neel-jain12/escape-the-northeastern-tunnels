@@ -15,8 +15,8 @@ int main(){
         "Watch out for my evil brother, Rhett. Who even likes Terriers anyway?",
         "If you can't defeat an enemy, try going elsewhere to collect better items before coming back"
     };
-    int ha_adjacents[4] = {1, 2};
-    Room ha("Hayden Hall", ha_adjacents, 2, "Paws", "Bark", 5, 3, 50, "Your favorite mascot :)", paws_lines);
+    int ha_adjacents[4] = {1, 2, 3};
+    Room ha("Hayden Hall", ha_adjacents, 3, "Paws", "Bark", 5, 3, 50, "Your favorite mascot :)", paws_lines);
 
     string rhett_lines[5] = {
         "Bark!",
@@ -39,9 +39,42 @@ int main(){
     Room ri("Richards Hall", ri_adjacents, 1, "Penny", "Charge Student Account", 8, 1, 140,
             "Student Financial Services Representative", penny_lines);
     
+    string king_husky_lines[5] = {
+        "I'm so shiny...",
+        "Rub my nose — it's good luck!",
+        "Rub my nose. It's good luck!",
+        "Rub my nose. It's good luck!",
+        "Rub my nose. It's good luck!"
+    };
+    int el_adjacents[4] = {0, 4, 5, 10};
+    Room el("Ell Hall", el_adjacents, 4, "King Husky", "Bad Luck", 9, 2, 140, "A golden statue of a Husky",
+            king_husky_lines);
+    
+    string ghost_lines[5] = {
+        "OoooOOoooOOhhhhHHHhhh I'm a GHOOOOOOOOOOSSTTTT!!!!",
+        "Legend has it the game developer had never been to Mugar Hall, so he had no idea what was in there",
+        "What even is Mugar Hall?",
+        "MWAHAHAHAHAHAHAHAHA!!!!",
+        "Spooooky :)"
+    };
+    int mu_adjacents[4] = {3};
+    Room mu("Mugar Hall", mu_adjacents, 1, "Ghost", "Boo!", 5, 5, 300, "Very spooky", ghost_lines);
+
+    string bill_dollar_lines[5] = {
+        "Get it, like dollar bill? lol",
+        "You know, I used to be an engineering major",
+        "MATH 1231 is cooking me :(",
+        "Why waste time writing code? Allow me to introduce you to my good friend, Claude...",
+        "Okay fr though business majors are important, the developer's just joking around... mostly..."
+    };
+    int dg_adjacents[4] = {3};
+    Room dg("Dodge Hall", dg_adjacents, 1, "Bill Dollar", "High-Interest Loan", 10, 0, 300,
+            "He doesn't like to take chances with his attacks", bill_dollar_lines);
+    
     // This copies all the above rooms into one list. From now on, Rooms should only ever be accessed
-    // through this list (since the original Rooms are separate objects)
-    Room rooms[3] = {ha, cb, ri};
+    // through this list (since the original Rooms are separate objects!). A Room's index in this list is the
+    // Room's "number". The player is intended to progress through the game in this order.
+    Room rooms[6] = {ha, cb, ri, el, mu, dg};
 
 
     // Instantiate player
@@ -71,8 +104,17 @@ int main(){
             current_room = rooms[current_room].get_adjacent_room_number(next_room_index - 1);
         }
 
-        // If the player did not defeat this enemy, they may try again or go to a previous room (but not a deeper room)
-        // Implement here!
+        // If the player did not defeat this enemy, they may try again or go to the previous room.
+        // The map is laid out such that each room has only one previous room where the player must have come
+        // from — except Hayden Hall, of course, which is the first room
+        else{
+            if(prompt_player("Enter 1 to battle again or 2 to enter the previous room: ", 2) == 2){
+                // Since the adjacent room numbers are listed in increasing order, the first adjacent room
+                // number is the smallest one, which is the previous room
+                current_room = rooms[current_room].get_adjacent_room_number(0);
+                cout << "Returning to " << rooms[current_room].get_name() << endl;
+            }
+        }
     }
 
 

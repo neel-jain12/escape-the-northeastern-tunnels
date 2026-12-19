@@ -20,7 +20,7 @@ class Room{
         // Naming convention: "index" shall refer to the index of a room number in this list.
         // "Room number" shall refer to the value entered in this list, which is the Room's index
         // in the array "rooms", declared in "main.cpp"
-        int adjacent_room_numbers[4];
+        int adjacent_room_numbers[4]; // Order this list in ascending order, by convention
         int num_adjacent_rooms;
 };
 
