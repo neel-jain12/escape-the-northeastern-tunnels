@@ -4,10 +4,13 @@
 #include <string>
 using namespace std;
 
+class Player;
+class Enemy;
+
 class Character{
+    friend void battle(Player& player, Enemy& enemy);
     public:
         Character(string name, string attack_name, int damage, int damage_std_dev, int base_health);
-        void attack(Character& other) const;
         virtual void describe() const = 0;
         string get_name() const;
 

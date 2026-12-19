@@ -1,5 +1,6 @@
 #include "player.h"
 #include "enemy.h"
+#include "functions.h"
 #include <iostream>
 #include <string>
 using namespace std;
@@ -21,6 +22,8 @@ int main(){
         "If you can't defeat an enemy, try going elsewhere to collect better items before coming back"
     };
     Enemy paws("Paws", "Bark", 5, 3, 50, "Your favorite mascot :)", paws_lines);
+
+    battle(player, paws);
 
     return 0;
 }
