@@ -15,14 +15,6 @@ void battle(Player& player, Enemy& enemy){
             enemy.name << "'s health: " << enemy.current_health << "/" << enemy.base_health << "\n" << endl;
     int damage;
 
-    // float x;
-    // int y;
-    // for(int i=0; i<100; i++){
-    //     x = enemy_dist(gen);
-    //     y = round(x);
-    //     cout << x << " | " << y << endl;
-    // }
-
     while(true){
         // Player's move
         damage = round(player_dist(gen));
@@ -49,8 +41,18 @@ void battle(Player& player, Enemy& enemy){
                 enemy.name << "'s health: " << enemy.current_health << "/" << enemy.base_health << "\n" << endl;
         
         // Menu
-        // cout << "Enter 1 to attack again or 2 to see inventory: ";
-        // int option
-        // cin >> option;
+        prompt_player("Enter 1 to fight again or 2 to view inventory: ", 2); // Implement inventory later
+    }
+}
+
+int prompt_player(string prompt, int num_options){
+    int option;
+    while(true){
+        cout << prompt;
+        cin >> option;
+        if(0 < option && option <= num_options){
+            return option;
+        }
+        cout << "Invalid choice" << endl;
     }
 }
