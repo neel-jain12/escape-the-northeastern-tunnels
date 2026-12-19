@@ -11,11 +11,13 @@ void battle(Player& player, Enemy& enemy){
     normal_distribution<float> enemy_dist(enemy.damage, enemy.damage_std_dev);
 
     cout << "\n********** " << player.name << " vs " << enemy.name << " **********" << "\n" <<
+            enemy.description << "\n" <<
             player.name << "'s health: " << player.current_health << "/" << player.base_health << "\n" <<
             enemy.name << "'s health: " << enemy.current_health << "/" << enemy.base_health << "\n" << endl;
     int damage;
 
     while(true){
+        cout << enemy.name << " says: " << enemy.lines[rd() % 5] << "\n" << endl;
         // Player's move
         damage = round(player_dist(gen));
         damage = max(0, damage);
